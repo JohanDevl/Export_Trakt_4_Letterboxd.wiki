@@ -78,7 +78,7 @@ Vous pouvez également utiliser l'image Docker précompilée :
 docker pull ghcr.io/johandevl/export_trakt_4_letterboxd:latest
 ```
 
-Pour plus de détails sur l'utilisation de Docker, consultez la page [Docker](Docker).
+Pour plus de détails sur l'utilisation de Docker, consultez la page [fr:Docker](fr:Docker).
 
 ## Vérification de l'installation
 
