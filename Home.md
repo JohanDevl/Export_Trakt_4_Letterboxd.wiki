@@ -5,7 +5,7 @@ Welcome to the Export Trakt 4 Letterboxd wiki! Please select your preferred lang
 ## Choose your language / Choisissez votre langue
 
 - [English](en:Home)
-- [Français](fr:Home)
+- [Français](fr-Home)
 
 ---
 

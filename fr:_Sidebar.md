@@ -2,7 +2,7 @@
 
 **Language / Langue**: [English](en:Home) | [Français](fr:Home)
 
-- [Accueil](fr:Home)
+- [Accueil](fr-Home)
 - [Installation](fr:Installation)
 - [Configuration](fr:Configuration)
 - [Utilisation](fr:Usage)
