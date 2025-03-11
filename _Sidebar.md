@@ -2,8 +2,8 @@
 
 ## Choose your language / Choisissez votre langue
 
-- [English](en:Home)
-- [Français](fr:Home)
+- [English](en-Home)
+- [Français](fr-Home)
 
 ---
 
