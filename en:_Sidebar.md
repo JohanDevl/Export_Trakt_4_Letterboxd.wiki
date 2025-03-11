@@ -1,5 +1,7 @@
 ### Export Trakt 4 Letterboxd
 
+**Language / Langue**: [English](en:Home) | [Français](fr:Home)
+
 - [Home](en:Home)
 - [Installation](en:Installation)
 - [Configuration](en:Configuration)
