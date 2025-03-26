@@ -167,6 +167,34 @@ To use Export Trakt for Letterboxd, you need to register a Trakt.tv API applicat
 5. Click "Save App"
 6. Note the Client ID and Client Secret
 
+## Configuration
+
+After installation, you need to set up your configuration:
+
+1. Copy the example configuration file:
+
+   ```bash
+   cp config/config.example.toml config/config.toml
+   ```
+
+2. Edit the configuration file with your Trakt.tv API credentials:
+
+   ```bash
+   nano config/config.toml
+   ```
+
+3. Add your Trakt.tv API credentials:
+   ```toml
+   [trakt]
+   client_id = "YOUR_CLIENT_ID"
+   client_secret = "YOUR_CLIENT_SECRET"
+   access_token = "YOUR_ACCESS_TOKEN"
+   ```
+
+> **Important:** The `config/config.toml` file is ignored by Git to prevent accidentally committing your credentials. Never manually add this file to Git or modify the `.gitignore` file to track it.
+
+For more details on configuration options, see the [Configuration](Configuration) page.
+
 ## Verifying the Installation
 
 After installation, you should be able to run the tool:
