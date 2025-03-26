@@ -252,7 +252,7 @@ The Go version includes better logging with different levels and file rotation:
 
 ### Q: How do I migrate my customizations?
 
-**A:** The Go version offers more configuration options in the TOML file. Review the [Configuration](en-Configuration) documentation.
+**A:** The Go version offers more configuration options in the TOML file. Review the [Configuration](Configuration) documentation.
 
 ## Getting Help
 
@@ -260,5 +260,5 @@ If you encounter issues during migration:
 
 1. Check the detailed logs in the `logs` directory
 2. Run with `--log-level debug` for more information
-3. Check the [Trakt API Guide](en-Trakt-API-Guide) for API details
+3. Check the [Trakt API Guide](Trakt-API-Guide) for API details
 4. Open an issue on GitHub with details about your problem

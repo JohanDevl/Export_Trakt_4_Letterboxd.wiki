@@ -131,7 +131,7 @@ Using Docker is recommended for cross-platform compatibility and isolated enviro
      johandevl/export-trakt-4-letterboxd:latest
    ```
 
-For more details on using Docker, see the [Docker](en-Docker) page.
+For more details on using Docker, see the [Docker](Docker) page.
 
 ## Initial Configuration
 
