@@ -7,179 +7,90 @@ This document provides a detailed reference for the Export Trakt for Letterboxd 
 The basic syntax for using the command-line interface is:
 
 ```
-export-trakt [global options] command [command options] [arguments...]
+export-trakt [options]
 ```
 
-If no command is specified, the default action is to run the export command.
+## Options
 
-## Global Options
+| Option     | Description                    | Default                |
+| ---------- | ------------------------------ | ---------------------- |
+| `--config` | Path to the configuration file | `./config/config.toml` |
+| `--export` | Type of export                 | `watched`              |
 
-These options can be used with any command:
+## Export Types
 
-| Option             | Description                                      | Default                |
-| ------------------ | ------------------------------------------------ | ---------------------- |
-| `--config`, `-c`   | Path to the configuration file                   | `./config/config.toml` |
-| `--log-level`      | Set the logging level (debug, info, warn, error) | `info`                 |
-| `--language`, `-l` | Set the interface language                       | `en`                   |
-| `--help`, `-h`     | Show help                                        |                        |
-| `--version`, `-v`  | Show version information                         |                        |
+The `--export` option accepts the following values:
 
-## Commands
+- `watched`: Export your watched movies
+- `collection`: Export your movie collection
+- `shows`: Export your watched TV shows
+- `ratings`: Export your movie ratings
+- `watchlist`: Export your movie watchlist
+- `all`: Export all of the above data types
 
-### Export Command
+## Configuration File
 
-The `export` command exports your Trakt.tv data to Letterboxd-compatible CSV files.
+Most of the application's behavior is controlled by the configuration file (`config.toml`). This includes:
 
-#### Syntax
-
-```
-export-trakt export [options]
-```
-
-#### Options
-
-| Option                  | Description                                | Default     |
-| ----------------------- | ------------------------------------------ | ----------- |
-| `--mode`, `-m`          | Export mode (normal, complete, initial)    | `normal`    |
-| `--output-dir`, `-o`    | Directory where export files will be saved | `./exports` |
-| `--from`, `-f`          | Start date for export range (YYYY-MM-DD)   |             |
-| `--to`, `-t`            | End date for export range (YYYY-MM-DD)     |             |
-| `--include-watchlist`   | Include watchlist items                    | `true`      |
-| `--include-collections` | Include collection items                   | `false`     |
-| `--include-ratings`     | Include ratings                            | `true`      |
-| `--min-rating`          | Minimum rating to include (0-10)           | `0`         |
-
-### Setup Command
-
-The `setup` command helps you create a new configuration file through an interactive prompt.
-
-#### Syntax
-
-```
-export-trakt setup [options]
-```
-
-#### Options
-
-| Option              | Description                                       | Default |
-| ------------------- | ------------------------------------------------- | ------- |
-| `--force`, `-f`     | Overwrite existing configuration file             | `false` |
-| `--non-interactive` | Run in non-interactive mode (requires all params) | `false` |
-
-### Auth Command
-
-The `auth` command manages authentication with the Trakt.tv API.
-
-#### Syntax
-
-```
-export-trakt auth [subcommand]
-```
-
-#### Subcommands
-
-- `init`: Initialize authentication for a new device
-- `refresh`: Refresh the authentication token
-- `status`: Check authentication status
-- `revoke`: Revoke authentication
-
-### Validate Command
-
-The `validate` command validates your configuration file without performing an export.
-
-#### Syntax
-
-```
-export-trakt validate [options]
-```
-
-#### Options
-
-| Option  | Description                                | Default |
-| ------- | ------------------------------------------ | ------- |
-| `--fix` | Attempt to fix common configuration issues | `false` |
-
-### Info Command
-
-The `info` command displays information about your Trakt.tv account and Export Trakt for Letterboxd.
-
-#### Syntax
-
-```
-export-trakt info [subcommand]
-```
-
-#### Subcommands
-
-- `account`: Display Trakt.tv account information
-- `stats`: Display statistics about your Trakt.tv data
-- `system`: Display system information
-- `version`: Display version information
+- Trakt API credentials
+- Export directory and file naming
+- Logging configuration
+- Internationalization settings
 
 ## Usage Examples
 
-### Basic Export
+### Export Watched Movies
 
-Export your watched movies with the default settings:
+Export your watched movies (default behavior):
 
 ```bash
 export-trakt
 ```
 
-### Complete Export
-
-Export your entire Trakt.tv history:
+or explicitly:
 
 ```bash
-export-trakt export --mode complete
+export-trakt --export watched
 ```
 
-### Date Range Export
+### Export Your Collection
 
-Export movies watched in 2023:
+Export your movie collection:
 
 ```bash
-export-trakt export --from 2023-01-01 --to 2023-12-31
+export-trakt --export collection
 ```
 
-### Custom Output Directory
+### Export Your Watchlist
 
-Export to a specific directory:
+Export your movie watchlist:
 
 ```bash
-export-trakt export --output-dir ~/Documents/letterboxd_exports
+export-trakt --export watchlist
 ```
 
-### Filtering by Rating
+### Export Your Ratings
 
-Export only movies you've rated 7 or higher:
+Export your movie ratings:
 
 ```bash
-export-trakt export --min-rating 7
+export-trakt --export ratings
 ```
 
-### Export Without Watchlist
+### Export TV Shows
 
-Export only watched movies, not your watchlist:
+Export your watched TV shows:
 
 ```bash
-export-trakt export --include-watchlist=false
+export-trakt --export shows
 ```
 
-### Complete Export with Collections
+### Export Everything
 
-Export everything, including your movie collection:
-
-```bash
-export-trakt export --mode complete --include-collections
-```
-
-### Export with Verbose Logging
-
-Export with detailed debug information:
+Export all available data:
 
 ```bash
-export-trakt --log-level debug
+export-trakt --export all
 ```
 
 ### Using a Different Configuration File
@@ -190,65 +101,28 @@ Use an alternative configuration file:
 export-trakt --config ~/custom_config.toml
 ```
 
-### Interactive Setup
+## Export File Format
 
-Run the interactive setup to create a new configuration file:
+The exported files will be CSV files formatted to be compatible with Letterboxd's import system. Files are saved in the directory specified in the configuration file (default: `./exports/`).
 
-```bash
-export-trakt setup
-```
+## Planned Features
 
-### Validate Configuration
+The following command-line features are planned for future releases but not yet implemented:
 
-Check if your configuration file is valid:
-
-```bash
-export-trakt validate
-```
-
-### Check Account Information
-
-Display information about your Trakt.tv account:
-
-```bash
-export-trakt info account
-```
-
-### Get Export Statistics
-
-View statistics about your exported data:
-
-```bash
-export-trakt info stats
-```
-
-## Environment Variables
-
-All command-line options can also be set using environment variables. The environment variables follow the pattern `EXPORT_TRAKT_<OPTION>` where `<OPTION>` is the uppercase name of the option with dashes replaced by underscores.
-
-Examples:
-
-```bash
-# Set configuration file path
-export EXPORT_TRAKT_CONFIG="/path/to/config.toml"
-
-# Set logging level
-export EXPORT_TRAKT_LOG_LEVEL="debug"
-```
+- Date range filtering (`--from`, `--to`)
+- Rating filtering (`--min-rating`)
+- Export modes (`--mode`)
+- Output directory customization (`--output-dir`)
+- Log level control (`--log-level`)
+- Language selection (`--language`)
+- Version information (`--version`)
+- Help command (`--help`)
 
 ## Exit Codes
 
 The application uses the following exit codes to indicate different outcomes:
 
-| Code | Description                         |
-| ---- | ----------------------------------- |
-| 0    | Success                             |
-| 1    | General error                       |
-| 2    | Configuration error                 |
-| 3    | Authentication error                |
-| 4    | API error                           |
-| 5    | Export error                        |
-| 6    | Command-line argument parsing error |
-| 7    | I/O error (file operations)         |
-| 8    | Network error                       |
-| 9    | Rate limiting error                 |
+| Code | Description   |
+| ---- | ------------- |
+| 0    | Success       |
+| 1    | General error |

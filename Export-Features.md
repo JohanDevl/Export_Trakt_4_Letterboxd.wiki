@@ -1,6 +1,6 @@
 # Export Features Guide
 
-This document details the export features of Export Trakt for Letterboxd, explaining the different export modes, data formats, and how to use them effectively.
+This document details the export features of Export Trakt for Letterboxd, explaining the different export types, data formats, and how to use them effectively.
 
 ## Export Formats
 
@@ -61,45 +61,32 @@ TV shows export is provided for reference:
 - **TVDb ID**: Show identifier from The TV Database
 - **WatchedDate**: Date when you watched the show
 
-## Export Modes
+## Export Types
 
-The application supports several export modes to accommodate different needs:
+The application supports several export types to accommodate different needs:
 
-### 1. Normal Mode (Default)
-
-Exports movies watched and rated since the last export. This is ideal for regular updates to your Letterboxd account.
+### Basic Export Types
 
 ```bash
-export-trakt
+export-trakt --export <type>
 ```
 
-### 2. Complete Mode
+Where `<type>` can be:
 
-Exports your entire watch history, regardless of when the movies were watched. Use this for a full export of your Trakt.tv history.
+- **watched**: Exports your watched movies history
+- **ratings**: Exports your movie ratings
+- **collection**: Exports your movie collections
+- **watchlist**: Exports your movie watchlist
+- **shows**: Exports your watched TV shows
+- **all**: Exports all of the above data types
 
-```bash
-export-trakt --mode complete
-```
+### Letterboxd-Specific Format
 
-### 3. Initial Mode
-
-Similar to complete mode, but optimized for first-time exports. Includes additional data enrichment and verification steps.
-
-```bash
-export-trakt --mode initial
-```
-
-### 4. Date Range Mode
-
-Exports only movies watched within a specific date range.
-
-```bash
-export-trakt --from 2023-01-01 --to 2023-12-31
-```
+If you set `extended_info = "letterboxd"` in the configuration file, the application will export watched movies in a format optimized for Letterboxd, including ratings information combined with watch data.
 
 ## Data Sources
 
-The application can pull data from various sources in your Trakt.tv profile:
+The application pulls data from various sources in your Trakt.tv profile:
 
 ### 1. Watch History
 
@@ -117,13 +104,9 @@ Movies you've added to your Trakt.tv watchlist for future viewing.
 
 Movies in your Trakt.tv collection can be exported.
 
-```bash
-export-trakt --include-collections
-```
-
 ### 5. TV Shows
 
-TV shows you've watched on Trakt.tv (for reference, as Letterboxd doesn't support TV shows).
+TV shows you've watched on Trakt.tv (for reference, as Letterboxd doesn't support TV shows). The export includes detailed information about seasons and episode counts.
 
 ## Command-Line Options
 
@@ -133,48 +116,13 @@ The application provides several command-line options to customize your exports:
 Usage: export-trakt [options]
 
 Options:
-  --mode <mode>              Export mode: normal, complete, initial (default: normal)
-  --from <date>              Start date for export range (YYYY-MM-DD)
-  --to <date>                End date for export range (YYYY-MM-DD)
-  --output-dir <path>        Directory to save export files (default: ./exports)
-  --include-collections      Include collection items in export
-  --include-watchlist        Include watchlist items (default: true)
-  --include-ratings          Include ratings (default: true)
-  --min-rating <rating>      Only include movies with rating >= value
-  --language <lang>          Set UI language (default: en)
-  --log-level <level>        Log level: debug, info, warn, error (default: info)
+  --export <type>            Export type: watched, collection, shows, ratings, watchlist, all (default: watched)
   --config <path>            Path to config file (default: ./config/config.toml)
-  --version                  Show version information
-  --help                     Show this help message
 ```
 
 ## Customizing Exports
 
-### Filtering by Rating
-
-You can filter exports to include only movies with ratings above a certain threshold:
-
-```bash
-export-trakt --min-rating 7
-```
-
-This would only export movies you've rated 7 or higher on Trakt's 10-point scale.
-
-### Customizing Output Directory
-
-Change where export files are saved:
-
-```bash
-export-trakt --output-dir /path/to/exports
-```
-
-### Excluding Data Types
-
-You can exclude certain data types from your export:
-
-```bash
-export-trakt --include-watchlist=false
-```
+Most export customizations are done through the configuration file (`config.toml`). You can specify export directories, file naming conventions, and other settings.
 
 ## Working with Exported Data
 
@@ -198,13 +146,14 @@ All exports are preserved in the export directory, allowing you to:
 - Recover previous exports if needed
 - Compare changes between exports
 
-### Manual Editing
+## Planned Features
 
-You may want to manually edit your exported files before importing to Letterboxd:
+The following features are planned for future releases but not yet implemented:
 
-1. Open the CSV file in a spreadsheet application like Excel or Google Sheets
-2. Make your changes (fix titles, adjust dates, change ratings)
-3. Save as CSV with UTF-8 encoding
+- Date range filtering for exports (--from, --to)
+- Minimum rating filtering (--min-rating)
+- Multiple export modes (normal, complete, initial)
+- Additional command-line customization options
 
 ## Importing to Letterboxd
 
