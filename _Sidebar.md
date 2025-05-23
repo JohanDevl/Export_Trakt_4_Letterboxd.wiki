@@ -8,6 +8,7 @@
 - [Export Features](Export-Features)
 - [Trakt API Guide](Trakt-API-Guide)
 - [Docker](Docker)
+- [Cron Jobs](Cron-Jobs)
 - [Internationalization](Internationalization)
 - [Testing](Testing)
 - [CI/CD](CI-CD)

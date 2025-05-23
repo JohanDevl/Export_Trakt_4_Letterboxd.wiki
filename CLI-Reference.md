@@ -12,10 +12,41 @@ export-trakt [options]
 
 ## Options
 
-| Option     | Description                    | Default                |
-| ---------- | ------------------------------ | ---------------------- |
-| `--config` | Path to the configuration file | `./config/config.toml` |
-| `--export` | Type of export                 | `watched`              |
+| Option       | Description                               | Default                | Example                    |
+| ------------ | ----------------------------------------- | ---------------------- | -------------------------- |
+| `--config`   | Path to the configuration file            | `./config/config.toml` | `--config custom.toml`     |
+| `--export`   | Type of export                            | `watched`              | `--export all`             |
+| `--mode`     | Export mode                               | `normal`               | `--mode complete`          |
+| `--run`      | Run the script immediately once then exit | `false`                | `--run`                    |
+| `--schedule` | Run according to cron schedule format     | (none)                 | `--schedule "0 */6 * * *"` |
+
+## Execution Modes
+
+The application supports three different execution modes:
+
+### Standard Mode (Default)
+
+Execute using the traditional command-based approach:
+
+```bash
+export-trakt export --export watched --mode complete
+```
+
+### Immediate Execution Mode (`--run`)
+
+Execute the export immediately once and then exit:
+
+```bash
+export-trakt --run --export all --mode complete
+```
+
+### Scheduled Mode (`--schedule`)
+
+Execute the export according to a cron schedule:
+
+```bash
+export-trakt --schedule "0 */6 * * *" --export all --mode complete
+```
 
 ## Export Types
 
@@ -28,6 +59,32 @@ The `--export` option accepts the following values:
 - `watchlist`: Export your movie watchlist
 - `all`: Export all of the above data types
 
+## Export Modes
+
+The `--mode` option accepts the following values:
+
+- `normal`: Standard export mode
+- `initial`: Initial setup export
+- `complete`: Complete export with all data
+
+## Scheduling Format
+
+The `--schedule` option uses the standard cron format:
+
+```
+minute hour day-of-month month day-of-week
+```
+
+### Cron Schedule Examples
+
+| Schedule       | Description                          |
+| -------------- | ------------------------------------ |
+| `0 */6 * * *`  | Every 6 hours                        |
+| `0 9 * * 1`    | Every Monday at 9:00 AM              |
+| `30 14 * * *`  | Every day at 2:30 PM                 |
+| `0 0 1 * *`    | First day of every month at midnight |
+| `*/15 * * * *` | Every 15 minutes                     |
+
 ## Configuration File
 
 Most of the application's behavior is controlled by the configuration file (`config.toml`). This includes:
@@ -39,18 +96,39 @@ Most of the application's behavior is controlled by the configuration file (`con
 
 ## Usage Examples
 
-### Export Watched Movies
+### Export Watched Movies (Traditional)
 
-Export your watched movies (default behavior):
+Export your watched movies using the traditional command approach:
 
 ```bash
-export-trakt
+export-trakt export --export watched
 ```
 
-or explicitly:
+### Immediate One-Time Export
+
+Run the export immediately once and exit:
 
 ```bash
-export-trakt --export watched
+# Export all data immediately
+export-trakt --run --export all --mode complete
+
+# Export only watched movies immediately
+export-trakt --run --export watched --mode normal
+```
+
+### Scheduled Export
+
+Set up a scheduled export that runs automatically:
+
+```bash
+# Export all data every 6 hours
+export-trakt --schedule "0 */6 * * *" --export all --mode complete
+
+# Export watched movies every day at 2:30 PM
+export-trakt --schedule "30 14 * * *" --export watched --mode normal
+
+# Export collection every Monday at 9:00 AM
+export-trakt --schedule "0 9 * * 1" --export collection --mode complete
 ```
 
 ### Export Your Collection
@@ -58,7 +136,7 @@ export-trakt --export watched
 Export your movie collection:
 
 ```bash
-export-trakt --export collection
+export-trakt --run --export collection
 ```
 
 ### Export Your Watchlist
@@ -66,7 +144,7 @@ export-trakt --export collection
 Export your movie watchlist:
 
 ```bash
-export-trakt --export watchlist
+export-trakt --run --export watchlist
 ```
 
 ### Export Your Ratings
@@ -74,7 +152,7 @@ export-trakt --export watchlist
 Export your movie ratings:
 
 ```bash
-export-trakt --export ratings
+export-trakt --run --export ratings
 ```
 
 ### Export TV Shows
@@ -82,7 +160,7 @@ export-trakt --export ratings
 Export your watched TV shows:
 
 ```bash
-export-trakt --export shows
+export-trakt --run --export shows
 ```
 
 ### Export Everything
@@ -90,7 +168,7 @@ export-trakt --export shows
 Export all available data:
 
 ```bash
-export-trakt --export all
+export-trakt --run --export all
 ```
 
 ### Using a Different Configuration File
@@ -98,25 +176,25 @@ export-trakt --export all
 Use an alternative configuration file:
 
 ```bash
-export-trakt --config ~/custom_config.toml
+export-trakt --run --config ~/custom_config.toml --export all
+```
+
+### Advanced Scheduling Examples
+
+```bash
+# High-frequency monitoring (every 15 minutes)
+export-trakt --schedule "*/15 * * * *" --export watched --mode normal
+
+# Daily backup at midnight
+export-trakt --schedule "0 0 * * *" --export all --mode complete
+
+# Weekly comprehensive export
+export-trakt --schedule "0 3 * * 0" --export all --mode complete
 ```
 
 ## Export File Format
 
 The exported files will be CSV files formatted to be compatible with Letterboxd's import system. Files are saved in the directory specified in the configuration file (default: `./exports/`).
-
-## Planned Features
-
-The following command-line features are planned for future releases but not yet implemented:
-
-- Date range filtering (`--from`, `--to`)
-- Rating filtering (`--min-rating`)
-- Export modes (`--mode`)
-- Output directory customization (`--output-dir`)
-- Log level control (`--log-level`)
-- Language selection (`--language`)
-- Version information (`--version`)
-- Help command (`--help`)
 
 ## Exit Codes
 

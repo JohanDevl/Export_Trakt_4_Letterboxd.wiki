@@ -27,6 +27,7 @@ The project allows you to:
 - [Export Features](Export-Features) - Detailed export functionality
 - [Trakt API Guide](Trakt-API-Guide) - Working with the Trakt API
 - [Docker](Docker) - Docker usage guide
+- [Cron Jobs](Cron-Jobs) - Scheduling and automation
 - [Internationalization](Internationalization) - Language support
 - [Testing](Testing) - Testing framework and benchmarks
 - [CI/CD](CI-CD) - Continuous integration and deployment
@@ -41,6 +42,7 @@ The project allows you to:
 - [Export Options](Export-Features#export-options)
 - [Using Docker Compose](Docker#docker-compose)
 - [Extended API Support](Trakt-API-Guide#extended-api-endpoints)
+- [Scheduling Exports](Cron-Jobs#cron-scheduling)
 
 ## Acknowledgements
 
