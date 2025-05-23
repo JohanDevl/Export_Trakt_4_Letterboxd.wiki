@@ -4,23 +4,48 @@ This document outlines the planned features and improvements for Export Trakt 4 
 
 ## Current Status
 
-The project has been successfully migrated from Bash to Go and is now in production with the following features:
+The project is currently in version 1.x using the original Bash implementation. A complete rewrite in Go is planned for version 2.0.
 
-### Version 1.0 (Released)
+### Version 1.x (Current - Bash Implementation)
 
-- ✅ Complete Go implementation
-- ✅ Modular architecture with clean separation of concerns
-- ✅ Docker support with multi-platform builds (amd64, arm64, armv7)
-- ✅ Comprehensive test coverage (78%+)
-- ✅ Internationalization support (English and French)
-- ✅ Scheduled exports with cron expressions
-- ✅ Enhanced error handling and logging
-- ✅ Rate limiting and retry mechanisms for API calls
-- ✅ CI/CD pipeline with automated testing and deployment
+- ✅ Bash-based implementation
+- ✅ Basic export functionality
+- ✅ Docker support
+- ✅ Trakt.tv API integration
+- ✅ CSV export for Letterboxd import
+- ✅ Configuration options
+- ✅ Cross-platform compatibility
 
-## Upcoming Releases
+## Major Upcoming Release
 
-### Version 1.1 (Q1 2024)
+### Version 2.0 (In Development - Go Implementation)
+
+- 🔄 **Complete rewrite in Go**
+
+  - Modern, modular Go architecture with clean separation of concerns
+  - Improved performance and maintainability
+  - Enhanced error handling and logging with multiple levels
+  - Comprehensive test coverage (targeting 80%+)
+  - Type safety and better reliability
+
+- 🔄 **Enhanced Features**
+
+  - Internationalization (i18n) support for multiple languages
+  - Robust Trakt.tv API client with retry mechanism and rate limiting
+  - Advanced export options and filtering
+  - Progress indication during exports
+  - Better configuration management with TOML format
+  - Enhanced Docker support with multi-platform builds (amd64, arm64, armv7)
+
+- 🔄 **Developer Experience**
+  - Modern development workflow
+  - Automated testing and CI/CD pipeline
+  - Comprehensive documentation
+  - Clean codebase with separation of concerns
+
+## Post-2.0 Releases
+
+### Version 2.1 (Q2 2024)
 
 - 🔄 **Enhanced Export Options**
 
@@ -39,7 +64,7 @@ The project has been successfully migrated from Bash to Go and is now in product
   - Batch processing optimization
   - Extended metadata exports
 
-### Version 1.2 (Q2 2024)
+### Version 2.2 (Q3 2024)
 
 - 🔄 **Web Interface**
 
@@ -58,7 +83,7 @@ The project has been successfully migrated from Bash to Go and is now in product
   - Conditional exports based on activity
   - Notification system for completed exports
 
-### Version 1.3 (Q3 2024)
+### Version 2.3 (Q4 2024)
 
 - 🔄 **Performance Optimizations**
 
@@ -77,7 +102,7 @@ The project has been successfully migrated from Bash to Go and is now in product
   - Plugin architecture for custom processors
   - Third-party service integrations
 
-## Long-term Vision (2024-2025)
+## Long-term Vision (2025+)
 
 ### Advanced Features
 
@@ -111,6 +136,15 @@ The project has been successfully migrated from Bash to Go and is now in product
   - Export statistics and trends
   - Comparison tools
 
+## Migration Strategy
+
+### From v1.x to v2.0
+
+- **Backwards Compatibility**: Configuration files will be migrated automatically
+- **Feature Parity**: All v1.x features will be available in v2.0
+- **Enhanced Functionality**: New features available only in v2.0
+- **Migration Guide**: Comprehensive documentation for smooth transition
+
 ## Contributing to the Roadmap
 
 We welcome community input on our development priorities. If you have suggestions for new features or improvements, please:
@@ -121,13 +155,15 @@ We welcome community input on our development priorities. If you have suggestion
 
 ## Release Schedule
 
-- **Minor releases** (1.x): Every 2-3 months with new features
-- **Patch releases** (1.x.y): As needed for bug fixes and security updates
+- **Version 2.0**: Q1 2024 (Go implementation)
+- **Minor releases** (2.x): Every 2-3 months with new features
+- **Patch releases** (2.x.y): As needed for bug fixes and security updates
 - **Major releases** (x.0): Annually with significant architectural changes
 
 ## Version Support
 
-- **Current version**: Full support with new features and bug fixes
+- **Current version (1.x)**: Maintenance mode until v2.0 release
+- **Version 2.0+**: Full support with new features and bug fixes
 - **Previous major version**: Security updates and critical bug fixes for 12 months
 - **Older versions**: Community support only
 

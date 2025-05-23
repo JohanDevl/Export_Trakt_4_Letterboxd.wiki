@@ -1,10 +1,12 @@
-# Migration Guide: From Bash to Go
+# Migration Guide: From Bash to Go (Version 2.0)
 
-This guide helps users migrate from the original Bash implementation to the new Go implementation of Export_Trakt_4_Letterboxd.
+This guide helps users prepare for the migration from the current Bash implementation (v1.x) to the upcoming Go implementation (v2.0) of Export_Trakt_4_Letterboxd.
 
-## Key Differences
+> **Note:** The Go implementation is currently in development for version 2.0. This guide serves as a preview of the changes and improvements that will be available in the new version.
 
-| Feature                  | Bash Version             | Go Version                                          |
+## Key Differences (Planned for v2.0)
+
+| Feature                  | Bash Version (v1.x)      | Go Version (v2.0)                                   |
 | ------------------------ | ------------------------ | --------------------------------------------------- |
 | **Performance**          | Good for small datasets  | Significantly faster, especially for large datasets |
 | **Error Handling**       | Basic                    | Comprehensive with detailed logging                 |
@@ -15,11 +17,11 @@ This guide helps users migrate from the original Bash implementation to the new 
 | **Dependencies**         | jq, curl, bash           | Standalone binary                                   |
 | **Docker Support**       | Basic                    | Multi-platform, CI/CD integrated                    |
 
-## Migration Steps
+## Migration Steps (When v2.0 is Released)
 
 ### 1. Installation
 
-#### Bash Version
+#### Current Bash Version (v1.x)
 
 ```bash
 git clone https://github.com/JohanDevl/Export_Trakt_4_Letterboxd.git
@@ -27,7 +29,7 @@ cd Export_Trakt_4_Letterboxd
 chmod +x Export_Trakt_4_Letterboxd.sh setup_trakt.sh
 ```
 
-#### Go Version
+#### Future Go Version (v2.0)
 
 ```bash
 # Option 1: Download pre-built binary
@@ -38,14 +40,15 @@ chmod +x export-trakt
 # Option 2: Build from source
 git clone https://github.com/JohanDevl/Export_Trakt_4_Letterboxd.git
 cd Export_Trakt_4_Letterboxd
+git checkout v2.0  # Switch to Go implementation branch
 go build -o export-trakt ./cmd/export_trakt
 ```
 
 ### 2. Configuration
 
-#### Bash Version
+#### Current Bash Version (v1.x)
 
-Configuration was stored in a `.config.cfg` file:
+Configuration is stored in a `.config.cfg` file:
 
 ```bash
 # Trakt.tv API credentials
@@ -57,9 +60,9 @@ EXPORT_DIR="./copy"
 BACKUP_DIR="./backup"
 ```
 
-#### Go Version
+#### Future Go Version (v2.0)
 
-Configuration is stored in a TOML file (`config/config.toml`):
+Configuration will be stored in a TOML file (`config/config.toml`):
 
 ```toml
 # Trakt.tv API Configuration
@@ -106,14 +109,14 @@ locales_dir = "./locales"
 
 ### 3. Running the Application
 
-#### Bash Version
+#### Current Bash Version (v1.x)
 
 ```bash
 ./Export_Trakt_4_Letterboxd.sh [option]
 # Options: normal (default), initial, complete
 ```
 
-#### Go Version
+#### Future Go Version (v2.0)
 
 ```bash
 # Run with default settings
@@ -125,7 +128,7 @@ locales_dir = "./locales"
 
 ### 4. Docker Usage
 
-#### Bash Version
+#### Current Bash Version (v1.x)
 
 ```bash
 docker run -it --name trakt-export \
@@ -135,33 +138,33 @@ docker run -it --name trakt-export \
   johandevl/export-trakt-4-letterboxd:latest
 ```
 
-#### Go Version
+#### Future Go Version (v2.0)
 
 ```bash
 docker run -it --name trakt-export \
   -v $(pwd)/config:/app/config \
   -v $(pwd)/logs:/app/logs \
   -v $(pwd)/exports:/app/exports \
-  johandevl/export-trakt-4-letterboxd:latest
+  johandevl/export-trakt-4-letterboxd:v2.0
 ```
 
-## Breaking Changes
+## Breaking Changes (Expected in v2.0)
 
 ### 1. Command-line Interface
 
-The Go version uses a more structured command-line interface with commands and flags:
+The Go version will use a more structured command-line interface with commands and flags:
 
 ```bash
-# Bash version
+# Current Bash version (v1.x)
 ./Export_Trakt_4_Letterboxd.sh complete
 
-# Go version
+# Future Go version (v2.0)
 ./export-trakt export --mode complete
 ```
 
 ### 2. Authentication Flow
 
-The Go version uses a standard OAuth 2.0 flow:
+The Go version will use a standard OAuth 2.0 flow:
 
 ```bash
 # Initialize authentication
@@ -176,17 +179,17 @@ The Go version uses a standard OAuth 2.0 flow:
 
 ### 3. Output Directory Structure
 
-The Go version uses a more organized output directory structure, with exports going to the configured export directory by default.
+The Go version will use a more organized output directory structure, with exports going to the configured export directory by default.
 
 ### 4. Configuration Format
 
-The TOML configuration format is more structured and provides more options.
+The TOML configuration format will be more structured and provide more options.
 
-## New Features in Go Version
+## New Features Planned for v2.0
 
 ### 1. Extended Export Options
 
-The Go version adds support for:
+The Go version will add support for:
 
 - Exporting movie collections
 - Exporting TV shows (for reference)
@@ -195,7 +198,7 @@ The Go version adds support for:
 
 ### 2. Command Structure
 
-The Go version includes several commands:
+The Go version will include several commands:
 
 ```bash
 # Run the export
@@ -216,7 +219,7 @@ The Go version includes several commands:
 
 ### 3. Internationalization
 
-The Go version supports more languages and uses a structured message catalog system:
+The Go version will support more languages and use a structured message catalog system:
 
 ```bash
 # Run with specific language
@@ -225,7 +228,7 @@ The Go version supports more languages and uses a structured message catalog sys
 
 ### 4. Enhanced Logging
 
-The Go version includes better logging with different levels and file rotation:
+The Go version will include better logging with different levels and file rotation:
 
 ```bash
 # Run with debug logging
@@ -252,7 +255,7 @@ The Go version includes better logging with different levels and file rotation:
 
 ### Q: How do I migrate my customizations?
 
-**A:** The Go version offers more configuration options in the TOML file. Review the [Configuration](Configuration) documentation.
+**A:** The Go version will offer more configuration options in the TOML file. Review the [Configuration](Configuration) documentation.
 
 ## Getting Help
 

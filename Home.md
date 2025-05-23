@@ -4,7 +4,11 @@ Welcome to the official wiki of the Export Trakt 4 Letterboxd project. This wiki
 
 ## What is Export Trakt 4 Letterboxd?
 
-Export Trakt 4 Letterboxd is a tool written in Go that allows you to export your Trakt.tv data (watched movies, ratings, watchlist, collections, TV shows) to a format compatible with Letterboxd for easy import.
+Export Trakt 4 Letterboxd is a tool that allows you to export your Trakt.tv data (watched movies, ratings, watchlist, collections, TV shows) to a format compatible with Letterboxd for easy import.
+
+**Current Version (1.x):** Built with Bash scripting for reliability and cross-platform compatibility.
+
+**Upcoming Version 2.0:** Complete rewrite in Go for enhanced performance, maintainability, and advanced features.
 
 The project allows you to:
 
@@ -15,8 +19,18 @@ The project allows you to:
 - Export TV shows (for reference)
 - Generate Letterboxd-compatible CSV files
 - Configure detailed export options
-- Use internationalization support (English and French)
 - Automate exports with Docker
+
+## Version 2.0 - Go Implementation (Coming Soon)
+
+The next major version will bring significant improvements:
+
+- Modern Go architecture with enhanced performance
+- Internationalization support (English and French)
+- Advanced error handling and logging
+- Comprehensive test coverage
+- Enhanced API client with retry mechanisms
+- Improved configuration management
 
 ## Main Sections
 
@@ -28,10 +42,10 @@ The project allows you to:
 - [Trakt API Guide](Trakt-API-Guide) - Working with the Trakt API
 - [Docker](Docker) - Docker usage guide
 - [Cron Jobs](Cron-Jobs) - Scheduling and automation
-- [Internationalization](Internationalization) - Language support
-- [Testing](Testing) - Testing framework and benchmarks
+- [Internationalization](Internationalization) - Language support (v2.0+)
+- [Testing](Testing) - Testing framework and benchmarks (v2.0+)
 - [CI/CD](CI-CD) - Continuous integration and deployment
-- [Migration Guide](Migration-Guide) - Migration from Bash to Go
+- [Migration Guide](Migration-Guide) - Migration from Bash to Go (v2.0)
 - [Release Plan](Release-Plan) - Future development roadmap
 - [Troubleshooting](Troubleshooting) - Solutions to common problems
 - [Contributing](Contributing) - How to contribute to the project
@@ -43,7 +57,8 @@ The project allows you to:
 - [Using Docker Compose](Docker#docker-compose)
 - [Extended API Support](Trakt-API-Guide#extended-api-endpoints)
 - [Scheduling Exports](Cron-Jobs#cron-scheduling)
+- [Version 2.0 Roadmap](Release-Plan#major-upcoming-release)
 
 ## Acknowledgements
 
-This project was originally based on the work by [u2pitchjami](https://github.com/u2pitchjami/Export_Trakt_4_Letterboxd) and has been completely rewritten in Go with enhanced features.
+This project was originally based on the work by [u2pitchjami](https://github.com/u2pitchjami/Export_Trakt_4_Letterboxd) and is being continuously improved with enhanced features and a planned complete rewrite in Go.
