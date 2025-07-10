@@ -7,6 +7,7 @@
 - [CLI Reference](CLI-Reference)
 - [Export Features](Export-Features)
 - [Trakt API Guide](Trakt-API-Guide)
+- [OAuth Authentication](OAuth-Authentication)
 - [Docker](Docker)
 - [Cron Jobs](Cron-Jobs)
 - [Internationalization](Internationalization)

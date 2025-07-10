@@ -18,28 +18,28 @@ Key features of the Trakt.tv API integration:
 
 ## Authentication
 
-The application uses OAuth 2.0 for authentication with the Trakt.tv API.
+The application uses OAuth 2.0 for authentication with the Trakt.tv API with automatic token management.
 
-### Authentication Flow
+> **📘 Note:** For detailed OAuth setup and usage instructions, see the [OAuth Authentication Guide](OAuth-Authentication).
 
-1. **Register Trakt.tv Application**
+### Authentication Overview
 
-   - Go to [https://trakt.tv/oauth/applications](https://trakt.tv/oauth/applications)
-   - Register a new application to get client ID and client secret
-   - Set redirect URI to `urn:ietf:wg:oauth:2.0:oob` for command-line applications
+1. **Modern OAuth 2.0 Flow**
+   - Interactive authentication with automatic token renewal
+   - Secure token storage using system keyring
+   - Transparent token refresh on expiration
+   - Comprehensive error handling and user guidance
 
-2. **Authorization Code Grant Flow**
-
-   - The application directs the user to a Trakt.tv authorization URL
-   - User authorizes the application on Trakt.tv
-   - User receives an authorization code
-   - Application exchanges the code for an access token
-
-3. **Token Management**
+2. **Automatic Token Management**
    - Access tokens are valid for 3 months
-   - Refresh tokens are valid for indefinite use
-   - The application stores tokens securely in the token file
-   - Automatic token refresh when the access token expires
+   - Refresh tokens enable automatic renewal
+   - Background token refresh prevents service interruption
+   - Backward compatibility with legacy tokens
+
+3. **Secure Storage**
+   - Tokens stored in system keyring (macOS Keychain, Windows Credential Store)
+   - Encrypted file storage as fallback
+   - Environment variables for containerized deployments
 
 ### Configuration
 
@@ -49,12 +49,14 @@ Authentication settings are configured in the `config.toml` file:
 [trakt]
 client_id = "your_client_id"
 client_secret = "your_client_secret"
-redirect_uri = "urn:ietf:wg:oauth:2.0:oob"
-token_file = "./config/token.json"
-timeout = 30
-max_retries = 3
-rate_limit = 60
+api_base_url = "https://api.trakt.tv"
 extended_info = "full"
+
+[auth]
+use_oauth = true
+auto_refresh = true
+redirect_uri = "http://localhost:8080/callback"
+callback_port = 8080
 ```
 
 ## Endpoints Used

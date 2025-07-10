@@ -7,8 +7,21 @@ This document provides a detailed reference for the Export Trakt for Letterboxd 
 The basic syntax for using the command-line interface is:
 
 ```
-export-trakt [options]
+export-trakt [command] [options]
 ```
+
+### Available Commands
+
+| Command         | Description                        |
+| --------------- | ---------------------------------- |
+| `export`        | Export data from Trakt.tv (default) |
+| `schedule`      | Run scheduler                      |
+| `setup`         | Show setup instructions            |
+| `validate`      | Validate configuration             |
+| `auth`          | Interactive OAuth authentication   |
+| `token-status`  | Check authentication token status  |
+| `token-refresh` | Manually refresh access token      |
+| `token-clear`   | Clear stored authentication tokens |
 
 ## Options
 
@@ -85,11 +98,72 @@ minute hour day-of-month month day-of-week
 | `0 0 1 * *`    | First day of every month at midnight |
 | `*/15 * * * *` | Every 15 minutes                     |
 
+## Authentication Commands
+
+The application provides several commands for managing OAuth authentication:
+
+### `auth` - Interactive OAuth Authentication
+
+Launches the interactive OAuth authentication flow:
+
+```bash
+export-trakt auth
+```
+
+This command:
+- Generates an authorization URL
+- Starts a local callback server
+- Exchanges authorization code for tokens
+- Stores tokens securely
+
+### `token-status` - Check Token Status
+
+Displays the current authentication token status:
+
+```bash
+export-trakt token-status
+```
+
+Shows information about:
+- Token validity
+- Expiration time
+- Refresh token availability
+- Current authentication state
+
+### `token-refresh` - Manual Token Refresh
+
+Manually refreshes the access token:
+
+```bash
+export-trakt token-refresh
+```
+
+Useful for:
+- Testing token refresh functionality
+- Force refreshing before expiration
+- Troubleshooting authentication issues
+
+### `token-clear` - Clear Stored Tokens
+
+Removes all stored authentication tokens:
+
+```bash
+export-trakt token-clear
+```
+
+Use when:
+- Switching between different Trakt.tv accounts
+- Troubleshooting authentication issues
+- Resetting authentication state
+
+> **📘 Note:** For detailed OAuth setup instructions, see the [OAuth Authentication Guide](OAuth-Authentication).
+
 ## Configuration File
 
 Most of the application's behavior is controlled by the configuration file (`config.toml`). This includes:
 
 - Trakt API credentials
+- OAuth authentication settings
 - Export directory and file naming
 - Logging configuration
 - Internationalization settings
