@@ -19,6 +19,7 @@ export-trakt [command] [options]
 | `setup`         | Show setup instructions            |
 | `validate`      | Validate configuration             |
 | `auth`          | Interactive OAuth authentication   |
+| `auth-url`      | Generate and display OAuth URL     |
 | `token-status`  | Check authentication token status  |
 | `token-refresh` | Manually refresh access token      |
 | `token-clear`   | Clear stored authentication tokens |
@@ -115,6 +116,20 @@ This command:
 - Starts a local callback server
 - Exchanges authorization code for tokens
 - Stores tokens securely
+
+### `auth-url` - Generate OAuth URL
+
+Generates and displays the OAuth authentication URL without starting a server:
+
+```bash
+export-trakt auth-url
+```
+
+This command:
+- Generates the OAuth authorization URL
+- Displays step-by-step authentication instructions
+- Provides the exact commands needed to complete authentication
+- Useful for Docker environments or when you want to see the URL first
 
 ### `token-status` - Check Token Status
 
@@ -244,6 +259,37 @@ Export all available data:
 ```bash
 export-trakt --run --export all
 ```
+
+## Automatic Authentication Detection
+
+The application automatically detects when OAuth authentication is required and provides helpful guidance:
+
+### First-Time Authentication
+
+When you run an export command without authentication, the application will display:
+
+```
+🔐 AUTHENTICATION REQUIRED
+==========================================
+📱 Client ID: your_client_id_here
+🔗 Redirect URI: http://localhost:8080/callback
+
+🚀 QUICK AUTHENTICATION:
+1. Open this URL in your browser:
+   https://trakt.tv/oauth/authorize?...
+
+2. Authorize the application on Trakt.tv
+3. Run this command to complete authentication:
+   docker run --rm -v "$(pwd)/config:/app/config" -p 8080:8080 trakt-exporter auth
+
+4. Once authenticated, re-run this export command
+
+💡 Authentication only needs to be done once.
+   Tokens will be automatically refreshed afterwards.
+==========================================
+```
+
+This makes the authentication process seamless, especially in Docker environments.
 
 ### Using a Different Configuration File
 
