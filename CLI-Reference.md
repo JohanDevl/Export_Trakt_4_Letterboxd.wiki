@@ -20,6 +20,9 @@ export-trakt [command] [options]
 | `validate`      | Validate configuration             |
 | `auth`          | Interactive OAuth authentication   |
 | `auth-url`      | Generate and display OAuth URL     |
+| `auth-code`     | Manual authentication with authorization code |
+| `server`        | Start persistent OAuth & export server |
+| `fix-permissions` | Fix credentials file permissions for Docker |
 | `token-status`  | Check authentication token status  |
 | `token-refresh` | Manually refresh access token      |
 | `token-clear`   | Clear stored authentication tokens |
@@ -170,6 +173,49 @@ Use when:
 - Switching between different Trakt.tv accounts
 - Troubleshooting authentication issues
 - Resetting authentication state
+
+### `fix-permissions` - Fix Credentials File Permissions
+
+Diagnoses and fixes file permission issues with the credentials storage file:
+
+```bash
+export-trakt fix-permissions
+```
+
+This command:
+- Checks the current permissions of the credentials file
+- Detects if running in a Docker environment
+- Applies appropriate permission fixes for the environment
+- Provides guidance for alternative solutions
+
+Useful when:
+- You encounter "file permissions must be 0600 for security" errors
+- Running in Docker environments where permission handling differs
+- Troubleshooting credential storage issues
+- Setting up the application for the first time
+
+### Alternative Solutions
+
+If `fix-permissions` doesn't resolve your issues, consider using the environment variable backend:
+
+1. Update your `config.toml`:
+   ```toml
+   [security]
+   keyring_backend = "env"
+   ```
+
+2. Set environment variables:
+   ```bash
+   export TRAKT_CLIENT_ID="your_client_id"
+   export TRAKT_CLIENT_SECRET="your_client_secret"
+   ```
+
+3. For Docker, add these to your docker-compose.yml:
+   ```yaml
+   environment:
+     - TRAKT_CLIENT_ID=your_client_id
+     - TRAKT_CLIENT_SECRET=your_client_secret
+   ```
 
 > **📘 Note:** For detailed OAuth setup instructions, see the [OAuth Authentication Guide](OAuth-Authentication).
 
